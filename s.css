@@ -156,3 +156,6 @@ a.cd:hover{border-color:var(--ln2);transform:translateY(-3px);background:linear-
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 /* phone: 3D right after the quote form */
 @media(max-width:900px){main.hm{display:flex;flex-direction:column}main.hm>.hero{order:1}main.hm>#models{order:2}main.hm>*{order:3}}
+/* phone: compact 3D caption + controls so the model stays visible */
+@media(max-width:900px){.cap{left:10px;right:10px;top:10px}.cap .t{padding:6px 9px;max-width:100%;background:rgba(7,16,30,.7)}.cap .t b{display:none}.cap .t span{margin:0;font-size:10.5px;line-height:1.35}
+.ctl{left:10px;right:10px;bottom:10px;gap:6px}.ctl button{height:32px;padding:0 10px;font-size:12px}.st{aspect-ratio:4/5}}
