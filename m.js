@@ -5,7 +5,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target
 const lb=$('lb');Q('.gal figure').forEach(f=>f.onclick=()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('op')});lb.onclick=()=>lb.classList.remove('op');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('op')});
 /* forms: Formspree when configured, else open an email to Pat */
 Q('form.fl').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);if(d.get('_gotcha'))return;const ok=f.nextElementSibling;
- if(f.action&&f.getAttribute('action')){try{const r=await fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}});if(r.ok){f.hidden=true;ok.style.display='block';return}}catch(_){}}
+ if(f.action&&f.getAttribute('action')){try{const r=await fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}});if(r.ok){f.hidden=true;ok.style.display='block';window.gtag&&gtag('event','generate_lead',{form_location:location.pathname,project_location:d.get('location')});return}}catch(_){}}
  const b=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\n\n${d.get('message')||''}`;location.href=`mailto:${f.dataset.mail}?subject=${encodeURIComponent('Quote request — '+d.get('service'))}&body=${encodeURIComponent(b)}`}));
 /* 3D */
 const cv=$('cv');if(!cv)return;const P=VC.proj;let v=null,busy=false,cur=0,loc='all',dis='all';
@@ -21,3 +21,7 @@ Q('[data-loc]').forEach(b=>{if(b.closest('.pl'))return;b.onclick=()=>{loc=b.data
 Q('.flt [data-dis]').forEach(b=>b.onclick=()=>{dis=b.dataset.dis;Q('.flt [data-dis]').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()});
 $('bw').onclick=()=>v&&v.walk();$('br').onclick=()=>v&&v.replay();$('bc').onclick=()=>{if(v)$('bc').setAttribute('aria-pressed',v.ghost())};
 })();
+
+{const b=document.getElementById('ckb');let c=null;try{c=localStorage.getItem('vc-consent')}catch(e){}
+const eu=/^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+if(b&&eu&&!c){b.hidden=false;b.addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.c;if(!v)return;try{localStorage.setItem('vc-consent',v)}catch(_){}if(v==='yes'&&window.gtag)gtag('consent','update',{analytics_storage:'granted'});b.hidden=true})}}
